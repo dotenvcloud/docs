@@ -152,6 +152,10 @@ curl -X DELETE https://api.dotenv.cloud/api/v1/01ARZ3NDEKTSV4RRFFQ69G5FAV/my-app
   -H "Authorization: Bearer <token>"
 ```
 
+> `DELETE` on a project, target, or environment moves it, and everything under it, to the
+> organization's trash instead of removing it permanently, and frees its name and slug. Restoring
+> is dashboard-only for now; there are no API trash endpoints.
+
 > The legacy long format (`/api/v1/organizations/{organization}/projects/{project}/...`) supports
 > the **read** (`GET`) operations for this hierarchy. Create, update, and delete are only available
 > on the short format shown above.
