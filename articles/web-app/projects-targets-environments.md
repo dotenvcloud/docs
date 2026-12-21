@@ -95,6 +95,9 @@ environments.
 - **Restore** brings back exactly what was deleted together. It is refused, with a message, if a
   live item with the same name exists, if the parent is still in the trash, or if it would exceed
   your plan's limits.
+- If the project's client-side key was rotated while an item was in the trash, its
+  client-encrypted secrets are still encrypted with the old key. The item restores, with a
+  warning naming that key version; those secrets only decrypt with that key.
 - **Delete forever** removes one item permanently.
 - **Empty trash** removes everything in the organization's trash permanently. It requires the
   `project:delete` permission.
