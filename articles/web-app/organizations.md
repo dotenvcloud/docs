@@ -70,6 +70,13 @@ While enforcement is active:
 The grace period is configurable (commonly defaulting to 7 days). Members set up their own 2FA
 methods from their [Account & Security](account-and-security) settings.
 
+### Trash auto-delete
+
+The **Trash** section of the organization's **Settings** tab controls when trashed projects,
+targets, and environments are deleted permanently. Auto-delete is on by default with a retention
+of 30 days; you can set any value from 1 to 9999 days or turn it off. A change also applies to
+items already in the trash. See [Projects, Targets & Environments](projects-targets-environments#trash).
+
 ## Danger zone
 
 The danger zone (in **Settings**) holds destructive, organization-level actions. Treat anything

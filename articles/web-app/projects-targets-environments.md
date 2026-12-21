@@ -33,7 +33,8 @@ can:
 
 - **Edit** the project (`/edit`) — including its name and the **Secret versioning** toggle.
   See [Secret Versioning](secret-versioning).
-- **Delete** the project (`/delete`) — this removes its targets, environments, and secrets.
+- **Delete** the project (`/delete`) — this moves the project, with its targets, environments, and
+  secrets, to the [trash](#trash).
 
 ## Targets
 
@@ -48,7 +49,8 @@ a slug.
 3. Enter a name and save.
 
 You can **edit** or **delete** a target from its page
-(`/dashboard/projects/{project}/targets/{target}`).
+(`/dashboard/projects/{project}/targets/{target}`). Deleting a target moves it, with its
+environments, to the [trash](#trash).
 
 ## Environments
 
@@ -78,7 +80,32 @@ treated with extra care.
 3. Enter a name, pick a status (or a custom one), optionally add a description, set the
    **Is production** flag if appropriate, and save.
 
-You can **edit** or **delete** an environment from its page.
+You can **edit** or **delete** an environment from its page. Deleting an environment moves it to
+the [trash](#trash).
+
+## Trash
+
+Deleting a project, target, or environment (from the dashboard or the API) moves it, and
+everything under it, to the organization's trash. Its name and slug are free immediately.
+
+Open **Trash** in the sidebar (`/dashboard/organizations/trash`) to see everything deleted in the
+organization. Each project page also has a **Trash** section for that project's targets and
+environments.
+
+- **Restore** brings back exactly what was deleted together. It is refused, with a message, if a
+  live item with the same name exists, if the parent is still in the trash, or if it would exceed
+  your plan's limits.
+- If the project's client-side key was rotated while an item was in the trash, its
+  client-encrypted secrets are still encrypted with the old key. The item restores, with a
+  warning naming that key version; those secrets only decrypt with that key.
+- **Delete forever** removes one item permanently.
+- **Empty trash** removes everything in the organization's trash permanently. It requires the
+  `project:delete` permission.
+
+Restore and delete forever need the same permission as deleting that item. Restoring is
+available in the dashboard only; there are no API or CLI trash endpoints yet.
+
+To have the trash cleaned automatically, see [Trash auto-delete](organizations#trash-auto-delete).
 
 ## How the pieces fit together
 
