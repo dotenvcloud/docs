@@ -159,6 +159,25 @@ formula name, which taps `dotenvcloud/tap` and trusts that formula in one step:
 brew install dotenvcloud/tap/dotenv-cli
 ```
 
+### `dotenv` runs the Ruby dotenv gem
+
+If `dotenv version` does not print `DotEnv CLI …`, or a `dotenv` command is not recognised, the
+Ruby `dotenv` gem's executable may come first on your `PATH`. Homebrew warns about this as
+executables "shadowed by commands in …/lib/ruby/gems/…/bin". List every `dotenv` on your `PATH`:
+
+```bash
+which -a dotenv
+type -a dotenv
+```
+
+To fix it, do one of the following:
+
+- Put Homebrew's `bin` (or wherever the DotEnv CLI is installed) before the gem's `bin` in `PATH`.
+- Call the DotEnv CLI by its full path, for example `$(brew --prefix)/bin/dotenv`.
+- Run `gem uninstall dotenv` if you don't need the gem.
+
+Bundler projects that use the gem keep working through `bundle exec dotenv`.
+
 ## Updating
 
 ### `dotenv update` cannot find a release
