@@ -88,7 +88,8 @@ and load `.env` yourself:
           ./scripts/deploy.sh
 ```
 
-`export-variables` skips names that would change how later steps run, each with a warning:
+`export-variables` skips names that would change how later steps run, in any letter case, each
+with a warning:
 `PATH`, `IFS`, `ENV`, `BASH_ENV`, `BASHOPTS`, `SHELLOPTS`, `PS4`, `PROMPT_COMMAND`, `NODE_OPTIONS`,
 `PYTHONPATH`, `PYTHONSTARTUP`, `PERL5OPT`, `PERL5LIB`, `RUBYOPT`, `RUBYLIB`, `JAVA_TOOL_OPTIONS`,
 `_JAVA_OPTIONS`, `GIT_SSH`, `GIT_SSH_COMMAND`, and names starting with `LD_`, `DYLD_`, `GITHUB_`,
