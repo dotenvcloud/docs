@@ -47,6 +47,23 @@ sudo apt install "./dotenv-cli_${VERSION}_linux_${ARCH}.deb"   # Debian/Ubuntu
 # or, with the .rpm: sudo dnf install "./dotenv-cli_${VERSION}_linux_${ARCH}.rpm"
 ```
 
+### Alpine (.apk)
+
+Each release also includes `.apk` packages for `amd64`, `arm64` and `386`. They are not signed, so
+`apk` needs `--allow-untrusted`; verify the checksum first. BusyBox `sha256sum` has no
+`--ignore-missing`, so check the one line:
+
+```sh
+VERSION=1.6.4   # the release you want
+ARCH=amd64
+FILE="dotenv-cli_${VERSION}_linux_${ARCH}.apk"
+curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/${FILE}"
+curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/checksums.txt"
+grep " ${FILE}\$" checksums.txt | sha256sum -c -
+
+apk add --allow-untrusted "./${FILE}"
+```
+
 ## Windows
 
 ### Scoop

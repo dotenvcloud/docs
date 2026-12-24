@@ -231,8 +231,8 @@ the organization ID), `project` (required), `target`, `environment`, `output-fil
 - **Client-managed projects:** add `client-key: ${{ secrets.DOTENV_CLIENT_KEY }}`. The key is
   masked and handed to the CLI as a temporary owner-only file.
 - **`export-variables`** skips reserved names (`PATH`, `BASH_ENV`, `NODE_OPTIONS`, and names
-  starting with `LD_`, `DYLD_`, `GITHUB_`, `RUNNER_`, `ACTIONS_`, `INPUT_`, among others) with a
-  warning. They are still written to the output file.
+  starting with `LD_`, `DYLD_`, `GITHUB_`, `RUNNER_`, `ACTIONS_`, `INPUT_`, among others), in any
+  letter case, with a warning. They are still written to the output file.
 
 **(b) User:** in **GitHub → Settings → Secrets and variables → Actions**, add a secret named
 `DOTENV_API_KEY` with their **read-only** key, and a variable named `DOTENV_ORGANIZATION` with
@@ -298,6 +298,13 @@ For fetching secrets from inside an application at runtime.
   ```bash
   go get github.com/dotenvcloud/sdk-go@latest
   ```
+  Create the client with `dotenv.NewClient(dotenv.WithAPIKey(...), dotenv.WithOrganization(...))`.
+  - `client.SecretVersions.DeleteWithOptions(ctx, id, dotenv.DeleteVersionOptions{Force: true})`
+    deletes a protected version.
+  - A 400 or 422 response with field errors returns `*dotenv.ErrValidation`; check it with
+    `dotenv.IsValidation(err)`.
+  - GET, HEAD, OPTIONS and DELETE requests are retried up to 3 times on 429, 500, 502, 503, 504 and
+    network errors; other methods are never retried. A `Retry-After` wait is capped at 30 seconds.
 - JS/TS · *Coming soon*: `@dotenv/sdk` (Node.js 22+)
 - PHP · *Coming soon*: `dotenv/sdk` (PHP 8.3+)
 
