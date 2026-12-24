@@ -54,8 +54,10 @@ dotenv pull myapp/production/api --client-key=./encryption.key
 dotenv push myapp/production/api .env --client-key=./encryption.key
 ```
 
-If you pass `--client-key` to a **server-managed** project, the CLI ignores it and uses the
-server key (with a warning).
+The CLI checks every `--client-key` and `--old-key` path before it sends any request. A path that
+is not a readable file is an error on every project, including server-managed ones. If you pass a
+valid key file to a **server-managed** project, the CLI ignores it and uses the server key (with
+a warning).
 
 ## Key resolution order
 

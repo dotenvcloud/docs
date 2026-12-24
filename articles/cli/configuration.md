@@ -88,7 +88,8 @@ their `DOTENV_*` environment variables; the command-line flag takes effect when 
 
 Resolved per command, safest first:
 
-1. `--client-key=<file>` — a key file (recommended). The flag accepts only a file path.
+1. `--client-key=<file>` — a key file (recommended). The flag accepts only a file path; a path
+   that is not a readable file is an error on every project, before any request.
 2. `DOTENV_CLIENT_KEY` — the key value from the environment (warned).
 3. Interactive prompt.
 
