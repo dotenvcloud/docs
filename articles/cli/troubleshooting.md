@@ -153,7 +153,7 @@ prompt.
 ### `dotenv update` cannot find a release
 
 Verify network access to GitHub. If you installed via Homebrew, update with
-`brew upgrade dotenv`; if via `go install`, re-run
+`brew upgrade dotenv-cli`; if via `go install`, re-run
 `go install github.com/dotenvcloud/cli@latest`.
 
 ### Verifying your version

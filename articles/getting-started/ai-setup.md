@@ -112,7 +112,7 @@ Inspect the repo and recommend the best path:
 | `.gitlab-ci.yml`, `Jenkinsfile`, CircleCI config | **CLI in a shell step** (see §5) |
 | `Dockerfile` | **CLI at build/run time** with BuildKit secrets (see §5) |
 | `vercel.json` / `netlify.toml` | **CLI in the build command** |
-| App needs secrets at runtime | **SDK** (when published — see §5) |
+| App needs secrets at runtime | **SDK** (Go available; JS/TS and PHP coming soon — see §5) |
 
 Decision guide: **local dev → CLI**; **CI/CD → platform-native integration or CLI-in-shell**;
 **app runtime → SDK**.
@@ -146,7 +146,7 @@ These are **the user's steps** — give them as a checklist; do not attempt them
 5. **Add their secrets** to the relevant environment (in the dashboard, or later via
    `dotenv push` from a local `.env`).
 6. **Generate a read-only API key**: **Dashboard → API Keys → Create**, select the **read-only**
-   scope (`secret:read`, `project:read`, `target:read`, `env:read`, `organization:read`), and
+   scope (`secret:read`, `project:read`, `target:read`, `environment:read`, `organization:read`), and
    scope it to the project/environment if offered. **Copy it once** and store it in their CI/host
    secret store or a password manager — it is shown only once.
 
@@ -270,20 +270,23 @@ npm run build
 **(b) User:** add `DOTENV_API_KEY` (read-only) as an environment variable in the Vercel/Netlify
 project settings.
 
-### SDKs (JavaScript/TypeScript, PHP, Go) — *Coming soon*
+### SDKs — Go *Available*; JavaScript/TypeScript and PHP *Coming soon*
 
-For fetching secrets from inside an application at runtime. The packages are being published
-under:
+For fetching secrets from inside an application at runtime.
 
-- JS/TS: `@dotenvcloud/sdk`
-- PHP: `dotenvcloud/sdk-php`
-- Go: `github.com/dotenvcloud/sdk-go`
+- Go · *Available*:
+  ```bash
+  go get github.com/dotenvcloud/sdk-go@latest
+  ```
+- JS/TS · *Coming soon*: `@dotenv/sdk`
+- PHP · *Coming soon*: `dotenv/sdk`
 
 All clients target `https://api.dotenv.cloud/api/v1` and authenticate with a read-only API key
 supplied via the environment.
 
-> **Do not** tell the user to `npm install` / `composer require` these yet — verify the package is
-> published first. Until then, use the **CLI** to materialize a `.env` at deploy/boot.
+> **Do not** tell the user to `npm install` / `composer require` the JS/TS or PHP packages yet —
+> verify the package is published first. Until then, use the **CLI** to materialize a `.env` at
+> deploy/boot.
 
 ## 6. Encryption: what the user must keep safe
 
