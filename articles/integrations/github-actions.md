@@ -88,6 +88,35 @@ and load `.env` yourself:
           ./scripts/deploy.sh
 ```
 
+`export-variables` skips names that would change how later steps run, each with a warning:
+`PATH`, `IFS`, `ENV`, `BASH_ENV`, `BASHOPTS`, `SHELLOPTS`, `PS4`, `PROMPT_COMMAND`, `NODE_OPTIONS`,
+`PYTHONPATH`, `PYTHONSTARTUP`, `PERL5OPT`, `PERL5LIB`, `RUBYOPT`, `RUBYLIB`, `JAVA_TOOL_OPTIONS`,
+`_JAVA_OPTIONS`, `GIT_SSH`, `GIT_SSH_COMMAND`, and names starting with `LD_`, `DYLD_`, `GITHUB_`,
+`RUNNER_`, `ACTIONS_` or `INPUT_`. Skipped names are still written to the output file.
+
+The API key is passed only to the step that pulls secrets; later steps in the job never receive it.
+
+## Client-managed projects
+
+A client-managed project is encrypted with a key the server never sees, so the action needs that
+key to decrypt. Store it as a repository secret (for example `DOTENV_CLIENT_KEY`) and pass it as
+`client-key`:
+
+```yaml
+      - name: Pull DotEnv secrets
+        uses: dotenvcloud/action-github@v1
+        with:
+          api-key: ${{ secrets.DOTENV_API_KEY }}
+          organization: ${{ vars.DOTENV_ORGANIZATION }}
+          project: myapp
+          target: production
+          environment: api
+          client-key: ${{ secrets.DOTENV_CLIENT_KEY }}
+```
+
+The key is masked in logs and written to an owner-only temporary file for
+`dotenv pull --client-key`; the file is removed when the step ends.
+
 ## Inputs
 
 | Input | Required | Default | Description |
@@ -101,6 +130,7 @@ and load `.env` yourself:
 | `format` | No | `env` | Output format: `env`, `json`, `yaml`, `shell`, `dockerfile`. |
 | `export-variables` | No | `false` | Also expose pulled secrets as job environment variables. |
 | `api-url` | No | — | Override the API base URL (for self-hosted or staging APIs). |
+| `client-key` | No | — | Client key for a client-managed project. Use `${{ secrets.DOTENV_CLIENT_KEY }}`. |
 | `decrypt` | No | `true` | Decrypt values. Set `false` to fetch raw encrypted blobs. |
 | `resolve` | No | `false` | Expand `${VAR}` references between secrets before output. |
 | `quiet` | No | `false` | Suppress non-error output. |

@@ -164,12 +164,20 @@ exact commands below.
 # macOS / Linux
 curl -sSL https://dotenv.cloud/install.sh | bash
 
-# macOS (Homebrew)
+# macOS / Linux (Homebrew)
 brew install dotenvcloud/tap/dotenv-cli
+
+# Windows (Scoop)
+scoop bucket add dotenv https://github.com/dotenvcloud/scoop-bucket
+scoop install dotenv-cli
 
 # Go toolchain
 go install github.com/dotenvcloud/cli/cmd/dotenv@latest
 ```
+
+Linux `.deb` and `.rpm` packages, with `checksums.txt`, are attached to each
+[GitHub release](https://github.com/dotenvcloud/cli/releases). There is no apt/yum repository
+and no Chocolatey package.
 
 **Authenticate** (interactive, opens a browser):
 
@@ -214,15 +222,23 @@ Useful flags: `--format`, `--output`, `--resolve` (expand `${VAR}` references),
   run: npm run deploy        # secrets now available as env vars
 ```
 
-The action installs the CLI, masks the key in logs, and pulls secrets. Inputs: `api-key`
-(required), `organization` (required, the organization ID), `project` (required), `target`,
-`environment`, `output-file`, `format`, `export-variables`, `api-url`, `decrypt`, `resolve`, `quiet`, `merge`,
+The action installs the CLI, masks the key in logs, and pulls secrets. The API key is passed only
+to the pull step, never to later steps. Inputs: `api-key` (required), `organization` (required,
+the organization ID), `project` (required), `target`, `environment`, `output-file`, `format`,
+`export-variables`, `api-url`, `client-key`, `decrypt`, `resolve`, `quiet`, `merge`,
 `cli-version`.
+
+- **Client-managed projects:** add `client-key: ${{ secrets.DOTENV_CLIENT_KEY }}`. The key is
+  masked and handed to the CLI as a temporary owner-only file.
+- **`export-variables`** skips reserved names (`PATH`, `BASH_ENV`, `NODE_OPTIONS`, and names
+  starting with `LD_`, `DYLD_`, `GITHUB_`, `RUNNER_`, `ACTIONS_`, `INPUT_`, among others) with a
+  warning. They are still written to the output file.
 
 **(b) User:** in **GitHub → Settings → Secrets and variables → Actions**, add a secret named
 `DOTENV_API_KEY` with their **read-only** key, and a variable named `DOTENV_ORGANIZATION` with
 their organization ID (**Dashboard → Organization → Settings → Organization ID**, or
-`dotenv org list`). Never inline the key in the workflow.
+`dotenv org list`). For a client-managed project, also add a secret named `DOTENV_CLIENT_KEY`.
+Never inline either key in the workflow.
 
 ### Any other CI (GitLab CI, Jenkins, CircleCI) — CLI in a shell step · *Available*
 
@@ -282,11 +298,22 @@ For fetching secrets from inside an application at runtime.
   ```bash
   go get github.com/dotenvcloud/sdk-go@latest
   ```
-- JS/TS · *Coming soon*: `@dotenv/sdk`
-- PHP · *Coming soon*: `dotenv/sdk`
+- JS/TS · *Coming soon*: `@dotenv/sdk` (Node.js 22+)
+- PHP · *Coming soon*: `dotenv/sdk` (PHP 8.3+)
 
 All clients target `https://api.dotenv.cloud/api/v1` and authenticate with a read-only API key
 supplied via the environment.
+
+The JS/TS and PHP clients share one shape:
+
+- `secrets.get(project, { target, environment })` (PHP: `secrets->get($project, $target,
+  $environment)`) returns each level's stored content; `encryptionKeys.get(project)` returns the
+  project's encryption-key descriptor.
+- `secretVersions.delete(id, { force: true })` (PHP: `secretVersions->delete($id, force: true)`)
+  deletes a protected version.
+- Requests time out after 30 seconds (`timeout` option). A 429 is retried for any request; 502,
+  503, 504 and network errors are retried for reads (GET/HEAD) only. `maxRetries` defaults to 2,
+  and a `Retry-After` wait is capped at 30 seconds.
 
 > **Do not** tell the user to `npm install` / `composer require` the JS/TS or PHP packages yet —
 > verify the package is published first. Until then, use the **CLI** to materialize a `.env` at
@@ -297,7 +324,8 @@ supplied via the environment.
 - **Server-managed (default):** DotEnv manages the encryption key. The CLI/clients retrieve it
   over an authorized API call and decrypt locally. **Nothing for the user to paste.**
 - **Client-managed:** the user holds a passphrase/key. It must be supplied to the CLI via
-  `--client-key <file>` (a key file, safest) or the `DOTENV_CLIENT_KEY` environment variable —
+  `--client-key <file>` (a key file, safest) or the `DOTENV_CLIENT_KEY` environment variable, or
+  to the GitHub Action via its `client-key` input —
   added **directly** to their secret store, **never** pasted into chat. If this key is lost,
   secrets cannot be decrypted.
 

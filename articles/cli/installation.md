@@ -22,7 +22,7 @@ curl -sSL https://dotenv.cloud/install.sh | bash
 The script detects your OS and architecture, downloads the matching binary, and installs it
 (falling back to `~/.local/bin` if it cannot write to `/usr/local/bin`).
 
-### Homebrew (macOS)
+### Homebrew (macOS and Linux)
 
 ```bash
 brew install dotenvcloud/tap/dotenv-cli
@@ -30,9 +30,28 @@ brew install dotenvcloud/tap/dotenv-cli
 
 The Homebrew formula is named `dotenv-cli`; the installed binary is still `dotenv`.
 
+### Linux packages (.deb, .rpm)
+
+Each [GitHub release](https://github.com/dotenvcloud/cli/releases) includes `.deb` and `.rpm`
+packages for `amd64`, `arm64` and `386`, plus `checksums.txt`. There is no apt or yum repository,
+so download the package and install it directly:
+
+```bash
+VERSION=1.6.4   # the release you want
+ARCH=amd64
+curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/dotenv-cli_${VERSION}_linux_${ARCH}.deb"
+curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/checksums.txt"
+sha256sum --check --ignore-missing checksums.txt
+
+sudo apt install "./dotenv-cli_${VERSION}_linux_${ARCH}.deb"   # Debian/Ubuntu
+# or, with the .rpm: sudo dnf install "./dotenv-cli_${VERSION}_linux_${ARCH}.rpm"
+```
+
 ## Windows
 
 ### Scoop
+
+The Scoop package is named `dotenv-cli`. There is no Chocolatey package.
 
 ```powershell
 scoop bucket add dotenv https://github.com/dotenvcloud/scoop-bucket
