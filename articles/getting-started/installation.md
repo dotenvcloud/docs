@@ -43,11 +43,10 @@ binary, and installs it:
 curl -sSL https://dotenv.cloud/install.sh | bash
 ```
 
-**Homebrew (macOS).** If you use Homebrew, tap the DotEnv formula and install:
+**Homebrew (macOS).** If you use Homebrew, install the formula from the DotEnv tap:
 
 ```bash
-brew tap dotenvcloud/tap
-brew install dotenv-cli
+brew install dotenvcloud/tap/dotenv-cli
 ```
 
 The Homebrew formula is named `dotenv-cli`; the installed binary is still `dotenv`.
