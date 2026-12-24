@@ -72,7 +72,7 @@ A token granted `*` satisfies every scope check — use it sparingly.
 A common starting point grants read access across the resource hierarchy:
 
 ```json
-["secret:read", "project:read", "target:read", "environment:read", "organization:read"]
+["secret:read", "key:retrieve", "project:read", "target:read", "environment:read", "organization:read"]
 ```
 
 This is ideal for a CI job or service that only needs to **pull** secrets and never modify them.
@@ -92,7 +92,7 @@ project — even though the scope itself is otherwise broad.
 - **Create one token per integration**, not a shared master token, so you can revoke a single
   pipeline without disrupting others.
 - **Prefer read-only tokens** for anything that only consumes secrets (most CI deploy steps just
-  need `secret:read`).
+  need `secret:read` and `key:retrieve`).
 - **Scope tokens to the hierarchy** so a compromised CI credential can't read unrelated projects.
 - **Reserve `secret:decrypt`** for cases that genuinely need server-side decryption — and remember
   it only works for [server-managed keys](/documentation/core-concepts/security-model).

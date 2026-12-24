@@ -386,7 +386,7 @@ Manage organization API keys for programmatic access.
 
 ```bash
 dotenv apikeys list
-dotenv apikeys create "CI/CD Key" --abilities="secrets:read,projects:read"
+dotenv apikeys create "CI/CD Key" --abilities="secret:read,key:retrieve,project:read"
 dotenv apikeys update key-id --name="New Name"
 dotenv apikeys delete key-id
 dotenv apikeys rotate key-id
@@ -399,10 +399,12 @@ dotenv apikeys rotate key-id
 | `delete [key-id]` | `-f, --force`. |
 | `rotate [key-id]` | `-f, --force`. |
 
-Available abilities include `secrets:read`, `secrets:write`, `projects:read`,
-`projects:write`, `targets:read`, `targets:write`, `environments:read`,
-`environments:write`, `encryption:read`, `encryption:write`, `apikeys:read`,
-`apikeys:write`. The token is shown only once at creation/rotation — save it.
+Available abilities: `secret:read`, `secret:write`, `secret:decrypt`, `secret:history`,
+`secret:restore`, `secret:purge`, `key:retrieve`, `key:rotate`, and `create`/`read`/`update`/`delete`
+for `project`, `target`, `environment`, `team`, `organization`, `api-token` and `member`
+(e.g. `project:read`, `api-token:create`), plus `billing:read`, `billing:write`, or `*` for full
+access. See [API authentication](/documentation/api/authentication) for the full list. The token is shown
+only once at creation/rotation — save it.
 
 ---
 
