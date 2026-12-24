@@ -303,8 +303,6 @@ For fetching secrets from inside an application at runtime.
     deletes a protected version.
   - A 400 or 422 response with field errors returns `*dotenv.ErrValidation`; check it with
     `dotenv.IsValidation(err)`.
-  - GET, HEAD, OPTIONS and DELETE requests are retried up to 3 times on 429, 500, 502, 503, 504 and
-    network errors; other methods are never retried. A `Retry-After` wait is capped at 30 seconds.
 - JS/TS · *Coming soon*: `@dotenv/sdk` (Node.js 22+)
 - PHP · *Coming soon*: `dotenv/sdk` (PHP 8.3+)
 
@@ -318,9 +316,16 @@ The JS/TS and PHP clients share one shape:
   project's encryption-key descriptor.
 - `secretVersions.delete(id, { force: true })` (PHP: `secretVersions->delete($id, force: true)`)
   deletes a protected version.
-- Requests time out after 30 seconds (`timeout` option). A 429 is retried for any request; 502,
-  503, 504 and network errors are retried for reads (GET/HEAD) only. `maxRetries` defaults to 2,
-  and a `Retry-After` wait is capped at 30 seconds.
+- Requests time out after 30 seconds (`timeout` option).
+
+All three SDKs share one retry policy:
+
+- A 429 is retried for any method, after the `Retry-After` wait (seconds or an HTTP date, capped
+  at 30 seconds).
+- 500, 502, 503, 504 and network errors are retried only for GET, HEAD, OPTIONS, PUT and DELETE,
+  never for POST or PATCH.
+- Up to 3 retries, with backoff of 1, 2 and 4 seconds plus jitter. In JS/TS and PHP, the
+  `maxRetries` option sets the limit; `0` turns retries off.
 
 > **Do not** tell the user to `npm install` / `composer require` the JS/TS or PHP packages yet —
 > verify the package is published first. Until then, use the **CLI** to materialize a `.env` at

@@ -48,7 +48,7 @@ dotenv secret show myapp/production/api --version 42 --output old.env
 
 For client-managed projects you provide the current key with `--client-key`. A version
 encrypted under a **rotated** client-managed key needs that old key — supply it with
-`--old-key` (a file or value, repeatable) or enter it at the prompt; each candidate is verified
+`--old-key` (a key file, repeatable) or enter it at the prompt; each candidate is verified
 against the stored proof before use:
 
 ```bash

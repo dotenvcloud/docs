@@ -43,13 +43,13 @@ binary, and installs it:
 curl -sSL https://dotenv.cloud/install.sh | bash
 ```
 
-**Homebrew (macOS and Linux).** If you use Homebrew, install the formula from the DotEnv tap:
+**Homebrew (macOS and Linux).** If you use Homebrew, install the cask from the DotEnv tap:
 
 ```bash
 brew install dotenvcloud/tap/dotenv-cli
 ```
 
-The Homebrew formula is named `dotenv-cli`; the installed binary is still `dotenv`.
+The Homebrew cask is named `dotenv-cli`; the installed binary is still `dotenv`.
 
 **Linux packages.** `.deb` and `.rpm` packages, with `checksums.txt`, are attached to each
 [GitHub release](https://github.com/dotenvcloud/cli/releases); see

@@ -28,7 +28,7 @@ The script detects your OS and architecture, downloads the matching binary, and 
 brew install dotenvcloud/tap/dotenv-cli
 ```
 
-The Homebrew formula is named `dotenv-cli`; the installed binary is still `dotenv`.
+The Homebrew cask is named `dotenv-cli`; the installed binary is still `dotenv`.
 
 ### Linux packages (.deb, .rpm)
 
@@ -37,7 +37,7 @@ packages for `amd64`, `arm64` and `386`, plus `checksums.txt`. There is no apt o
 so download the package and install it directly:
 
 ```bash
-VERSION=1.6.4   # the release you want
+VERSION=1.6.6   # the release you want
 ARCH=amd64
 curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/dotenv-cli_${VERSION}_linux_${ARCH}.deb"
 curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/checksums.txt"
@@ -54,7 +54,7 @@ Each release also includes `.apk` packages for `amd64`, `arm64` and `386`. They 
 `--ignore-missing`, so check the one line:
 
 ```sh
-VERSION=1.6.4   # the release you want
+VERSION=1.6.6   # the release you want
 ARCH=amd64
 FILE="dotenv-cli_${VERSION}_linux_${ARCH}.apk"
 curl -fsSLO "https://github.com/dotenvcloud/cli/releases/download/v${VERSION}/${FILE}"
