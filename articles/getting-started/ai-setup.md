@@ -303,6 +303,9 @@ For fetching secrets from inside an application at runtime.
     deletes a protected version.
   - A 400 or 422 response with field errors returns `*dotenv.ErrValidation`; check it with
     `dotenv.IsValidation(err)`.
+  - A 402 returns `*dotenv.ErrPlanLimitExceeded` (`UpgradeURL`) or `*dotenv.ErrPaymentOverdue`
+    (`PayURL`); a 403 returns `*dotenv.ErrForbidden`, whose `RequiredPermission` names the missing
+    permission.
 - JS/TS · *Coming soon*: `@dotenv/sdk` (Node.js 22+)
 - PHP · *Coming soon*: `dotenv/sdk` (PHP 8.3+)
 
@@ -317,6 +320,10 @@ The JS/TS and PHP clients share one shape:
 - `secretVersions.delete(id, { force: true })` (PHP: `secretVersions->delete($id, force: true)`)
   deletes a protected version.
 - Requests time out after 30 seconds (`timeout` option).
+- A 402 throws `PlanLimitExceededError` (`upgradeUrl`) or `PaymentOverdueError` (`payUrl`), and
+  every 403 throws `ForbiddenError` (`requiredPermission`). PHP: `PlanLimitExceededException`,
+  `PaymentOverdueException` and `ForbiddenException`. All extend the base `ApiError` /
+  `ApiException`.
 
 All three SDKs share one retry policy:
 
