@@ -85,6 +85,13 @@ The level holds encrypted content but no key was available. For a client-managed
 `--client-key=<file>` (or set `DOTENV_CLIENT_KEY`). To fetch the raw encrypted blob without
 decrypting, use `--decrypt=false`.
 
+### "--client-key takes a path to a key file, and the value given is not a readable file"
+
+`--client-key` and `--old-key` take only a path to a readable key file, and the CLI checks it
+before sending any request, on every project, including server-managed ones. Fix the path, or
+drop the flag. To pass the key itself, use `DOTENV_CLIENT_KEY` (current key only) or the
+interactive prompt.
+
 ### A version needs an old key
 
 A backup version encrypted under a rotated client-managed key requires that old key. Pass it
