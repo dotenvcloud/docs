@@ -165,7 +165,7 @@ exact commands below.
 curl -sSL https://dotenv.cloud/install.sh | bash
 
 # macOS (Homebrew)
-brew tap dotenvcloud/tap && brew install dotenv-cli
+brew install dotenvcloud/tap/dotenv-cli
 
 # Go toolchain
 go install github.com/dotenvcloud/cli/cmd/dotenv@latest

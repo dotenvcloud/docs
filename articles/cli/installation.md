@@ -25,8 +25,7 @@ The script detects your OS and architecture, downloads the matching binary, and 
 ### Homebrew (macOS)
 
 ```bash
-brew tap dotenvcloud/tap
-brew install dotenv-cli
+brew install dotenvcloud/tap/dotenv-cli
 ```
 
 The Homebrew formula is named `dotenv-cli`; the installed binary is still `dotenv`.

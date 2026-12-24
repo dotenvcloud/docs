@@ -148,6 +148,17 @@ backed up). Declining cancels the operation.
 The destination level already has secrets. Confirm the overwrite, or pass `--force` to skip the
 prompt.
 
+## Installing
+
+### "Refusing to load formula … from untrusted tap"
+
+Homebrew does not load formulae from a tap that has not been trusted. Install with the full
+formula name, which taps `dotenvcloud/tap` and trusts that formula in one step:
+
+```bash
+brew install dotenvcloud/tap/dotenv-cli
+```
+
 ## Updating
 
 ### `dotenv update` cannot find a release
