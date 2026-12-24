@@ -320,10 +320,12 @@ The JS/TS and PHP clients share one shape:
 
 All three SDKs share one retry policy:
 
-- A 429 is retried for any method, after the `Retry-After` wait (capped at 30 seconds).
+- A 429 is retried for any method, after the `Retry-After` wait (seconds or an HTTP date, capped
+  at 30 seconds).
 - 500, 502, 503, 504 and network errors are retried only for GET, HEAD, OPTIONS, PUT and DELETE,
   never for POST or PATCH.
-- Up to 3 retries, with backoff of 1, 2 and 4 seconds plus jitter.
+- Up to 3 retries, with backoff of 1, 2 and 4 seconds plus jitter. In JS/TS and PHP, the
+  `maxRetries` option sets the limit; `0` turns retries off.
 
 > **Do not** tell the user to `npm install` / `composer require` the JS/TS or PHP packages yet —
 > verify the package is published first. Until then, use the **CLI** to materialize a `.env` at
