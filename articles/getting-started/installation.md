@@ -72,7 +72,7 @@ irm https://dotenv.cloud/install.ps1 | iex
 If you have a Go toolchain installed, you can build and install from source:
 
 ```bash
-go install github.com/dotenvcloud/cli@latest
+go install github.com/dotenvcloud/cli/cmd/dotenv@latest
 ```
 
 The binary is placed in your `$(go env GOPATH)/bin` directory — make sure that directory is on

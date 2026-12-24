@@ -51,7 +51,7 @@ irm https://dotenv.cloud/install.ps1 | iex
 If you have a Go toolchain installed:
 
 ```bash
-go install github.com/dotenvcloud/cli@latest
+go install github.com/dotenvcloud/cli/cmd/dotenv@latest
 ```
 
 The binary is installed into your `$(go env GOPATH)/bin` directory; make sure that is on your
@@ -87,7 +87,7 @@ dotenv update --force
 ```
 
 If you installed via Homebrew, prefer `brew upgrade dotenv-cli` so Homebrew keeps tracking the
-binary. If you installed via `go install`, re-run `go install github.com/dotenvcloud/cli@latest`.
+binary. If you installed via `go install`, re-run `go install github.com/dotenvcloud/cli/cmd/dotenv@latest`.
 
 ## Verifying the install
 

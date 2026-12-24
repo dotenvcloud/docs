@@ -154,7 +154,7 @@ prompt.
 
 Verify network access to GitHub. If you installed via Homebrew, update with
 `brew upgrade dotenv-cli`; if via `go install`, re-run
-`go install github.com/dotenvcloud/cli@latest`.
+`go install github.com/dotenvcloud/cli/cmd/dotenv@latest`.
 
 ### Verifying your version
 

@@ -22,8 +22,12 @@ ever reads secrets, so the key it uses should not be able to modify or delete an
 2. In your repository, go to **Settings → Secrets and variables → Actions → New repository
    secret**.
 3. Name it `DOTENV_API_KEY` and paste the key.
+4. On the **Variables** tab, add a repository variable named `DOTENV_ORGANIZATION` with your
+   organization ID (a ULID). Find it in **Dashboard → Organization → Settings → Organization ID**,
+   on an API key's page under **Quick Examples**, or with `dotenv org list`.
 
-Reference it in the workflow as `${{ secrets.DOTENV_API_KEY }}`. **Never** inline the key in the
+Reference them in the workflow as `${{ secrets.DOTENV_API_KEY }}` and
+`${{ vars.DOTENV_ORGANIZATION }}`. **Never** inline the key in the
 workflow file.
 
 ## Minimal usage
@@ -33,6 +37,7 @@ workflow file.
   uses: dotenvcloud/action-github@v1
   with:
     api-key: ${{ secrets.DOTENV_API_KEY }}
+    organization: ${{ vars.DOTENV_ORGANIZATION }}
     project: myapp
     target: production
     environment: api
@@ -60,6 +65,7 @@ jobs:
         uses: dotenvcloud/action-github@v1
         with:
           api-key: ${{ secrets.DOTENV_API_KEY }}
+          organization: ${{ vars.DOTENV_ORGANIZATION }}
           project: myapp
           target: production
           environment: api
@@ -87,13 +93,13 @@ and load `.env` yourself:
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
 | `api-key` | Yes | — | Read-only organization API key. Use `${{ secrets.DOTENV_API_KEY }}`. |
+| `organization` | Yes | — | Organization ID (ULID) the API key belongs to. Use `${{ vars.DOTENV_ORGANIZATION }}`. |
 | `project` | Yes | — | Project name. |
 | `target` | No | — | Target (deployment stage) within the project. |
 | `environment` | No | — | Environment within the target. |
 | `output-file` | No | `.env` | Path to write the secrets file. |
 | `format` | No | `env` | Output format: `env`, `json`, `yaml`, `shell`, `dockerfile`. |
 | `export-variables` | No | `false` | Also expose pulled secrets as job environment variables. |
-| `organization` | No | — | Organization slug, if the key isn't already scoped to one. |
 | `api-url` | No | — | Override the API base URL (for self-hosted or staging APIs). |
 | `decrypt` | No | `true` | Decrypt values. Set `false` to fetch raw encrypted blobs. |
 | `resolve` | No | `false` | Expand `${VAR}` references between secrets before output. |
