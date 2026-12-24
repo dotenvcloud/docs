@@ -44,7 +44,7 @@ and cannot be recovered from the server.
 
 ## Using a client-managed key with pull/push
 
-Both `pull` and `push` accept `--client-key`, which can be a file path or the literal key value:
+Both `pull` and `push` accept `--client-key`, which takes a path to a key file:
 
 ```bash
 # From a key file (recommended)
@@ -61,19 +61,16 @@ server key (with a warning).
 
 For a client-managed project, the CLI resolves the key in this order — safest first:
 
-1. **`--client-key=<file>`** — a path to a key file. Recommended; no warning.
-2. **`--client-key=<value>`** — the literal key string. Warned: it can leak through shell
-   history and the process list. A value that *looks* like a path but does not exist is treated
-   as an error (to catch typos), not silently used as a wrong key.
-3. **`DOTENV_CLIENT_KEY`** — the key value from the environment. Warned: it can leak through the
+1. **`--client-key=<file>`** — a path to a key file. Recommended; no warning. The flag accepts
+   only a file: a value that is not a readable file is an error, so the key itself never lands in
+   shell history or the process list.
+2. **`DOTENV_CLIENT_KEY`** — the key value from the environment. Warned: it can leak through the
    process environment. Consulted only when a client key is actually needed, so a stray global
    value cannot affect a server-managed project.
-4. **Interactive prompt** — if none of the above is provided.
+3. **Interactive prompt** — if neither of the above is provided.
 
 ```bash
-# Prefer files over values
-dotenv pull myapp/production/api --client-key=./key.txt        # safest
-dotenv pull myapp/production/api --client-key="my-passphrase"  # warned
+dotenv pull myapp/production/api --client-key=./key.txt             # safest
 DOTENV_CLIENT_KEY="my-passphrase" dotenv pull myapp/production/api  # warned
 ```
 

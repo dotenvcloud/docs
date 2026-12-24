@@ -79,7 +79,8 @@ narrowly it can't see the level you asked for. An empty level legitimately retur
 
 - Make sure the file is where your framework/runtime expects it (typically the project root) and
   that your app actually loads a `.env` file.
-- If `--output` targets an existing file, the CLI offers to back it up to `<file>.backup` first.
+- If `--output` targets an existing file, the CLI offers to back it up first (to `<file>.backup`,
+  or `<file>.backup.1`, `.backup.2`, … if earlier backups exist).
   Declining cancels the write — so the file you expected may be unchanged.
 
 There is **no** `dotenv run` command; the CLI writes/export the values, and your app or shell loads

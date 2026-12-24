@@ -88,9 +88,8 @@ their `DOTENV_*` environment variables; the command-line flag takes effect when 
 
 Resolved per command, safest first:
 
-1. `--client-key=<file>` — a key file (recommended).
-2. `--client-key=<value>` — the literal key value (warned: leaks via shell history).
-3. `DOTENV_CLIENT_KEY` — the key value from the environment (warned).
-4. Interactive prompt.
+1. `--client-key=<file>` — a key file (recommended). The flag accepts only a file path.
+2. `DOTENV_CLIENT_KEY` — the key value from the environment (warned).
+3. Interactive prompt.
 
 See [Client-side encryption](./client-side-encryption.md) for details.

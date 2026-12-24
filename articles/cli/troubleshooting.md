@@ -88,7 +88,8 @@ decrypting, use `--decrypt=false`.
 ### A version needs an old key
 
 A backup version encrypted under a rotated client-managed key requires that old key. Pass it
-with `--old-key` (file or value, repeatable) or enter it at the prompt:
+with `--old-key` (a key file, repeatable) or enter it at the prompt. `DOTENV_CLIENT_KEY` is never
+used as an old key:
 
 ```bash
 dotenv secret show myapp/production/api --version 42 --old-key=./old.key
@@ -139,8 +140,9 @@ selecting the right account.
 
 ### "File … exists. Create backup?"
 
-When `pull --output` targets an existing file, the CLI offers to back it up to `<file>.backup`
-first. Answer yes to proceed, or use `--quiet` to skip the prompt (the existing file is still
+When `pull --output` targets an existing file, the CLI offers to back it up first. The backup goes
+to the first free name of `<file>.backup`, `<file>.backup.1`, `<file>.backup.2`, …, so an earlier
+backup is never overwritten. Answer yes to proceed, or use `--quiet` to skip the prompt (the existing file is still
 backed up). Declining cancels the operation.
 
 ### Push asks to overwrite
@@ -150,13 +152,21 @@ prompt.
 
 ## Installing
 
-### "Refusing to load formula … from untrusted tap"
+### "Refusing to load cask … from untrusted tap"
 
-Homebrew does not load formulae from a tap that has not been trusted. Install with the full
-formula name, which taps `dotenvcloud/tap` and trusts that formula in one step:
+Homebrew does not load casks or formulae from a tap that has not been trusted. Install with the
+full name, which taps `dotenvcloud/tap` and trusts that cask in one step:
 
 ```bash
 brew install dotenvcloud/tap/dotenv-cli
+```
+
+### `dotenv-cli` was installed as a Homebrew formula
+
+The DotEnv CLI is now a Homebrew cask. If it was installed from the earlier formula, replace it:
+
+```bash
+brew uninstall --formula dotenv-cli && brew install --cask dotenvcloud/tap/dotenv-cli
 ```
 
 ### `dotenv` runs the Ruby dotenv gem

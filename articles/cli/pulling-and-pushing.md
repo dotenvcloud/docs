@@ -32,7 +32,9 @@ dotenv pull myapp/production/api
 ### Writing to a file
 
 Use `--output` (`-o`) to write to a file. The CLI creates parent directories as needed, and if
-the target file already exists it offers to back it up to `<file>.backup` first:
+the target file already exists it offers to back it up first. The backup goes to the first free
+name of `<file>.backup`, `<file>.backup.1`, `<file>.backup.2`, …, so an earlier backup is never
+overwritten:
 
 ```bash
 dotenv pull myapp/production/api --output .env
@@ -60,7 +62,7 @@ dotenv pull myapp/production/api --level-only
 
 | Format | Output |
 |--------|--------|
-| `env` (default) | `KEY=value` lines (`.env` format). |
+| `env` (default) | `KEY=value` lines (`.env` format; see quoting below). |
 | `json` | A JSON object of key/value pairs. |
 | `yaml` (or `yml`) | YAML mapping. |
 | `shell` | `export KEY="value"` statements (shell-escaped). |
@@ -69,6 +71,16 @@ dotenv pull myapp/production/api --level-only
 ```bash
 dotenv pull myapp/production/api --format=json --output secrets.json
 ```
+
+### `.env` quoting
+
+`pull` and `push` follow dotenv quoting, so a file round-trips exactly:
+
+- Unquoted and single-quoted values are literal.
+- Double-quoted values process `\n`, `\r`, `\t`, `\"` and `\\`; any other backslash is kept
+  as written.
+- `pull` writes a value in double quotes when it contains spaces, quotes, backslashes, newlines or
+  other shell-special characters.
 
 ### Variable interpolation
 

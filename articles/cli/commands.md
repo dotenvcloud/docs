@@ -138,7 +138,7 @@ dotenv pull myapp/production/api --output .env
 | `-o, --output <file>` | Write to a file instead of stdout. |
 | `-r, --resolve` | Resolve `${VAR}` interpolation. |
 | `-f, --format <fmt>` | Output format: `env` (default), `json`, `yaml`, `shell`, `dockerfile`. |
-| `--client-key <file\|value>` | Client encryption key file or value (client-managed projects). |
+| `--client-key <file>` | Path to the client encryption key file (client-managed projects). |
 | `--decrypt` | Decrypt secrets (default `true`; set `--decrypt=false` for raw encrypted values). |
 | `-q, --quiet` | Suppress output (exit code only). |
 | `-m, --merge` | Merge secrets across all hierarchy levels (default `true`). |
@@ -158,7 +158,7 @@ dotenv push myapp/production/api .env
 | `--target <file>` | File containing target-level secrets (multi-file mode). |
 | `--env <file>` | File containing environment-level secrets (multi-file mode). |
 | `-f, --force` | Overwrite existing secrets without prompting. |
-| `--client-key <file\|value>` | Client encryption key file or value (client-managed projects). |
+| `--client-key <file>` | Path to the client encryption key file (client-managed projects). |
 | `--encrypt` | Encrypt before pushing (default `true`). |
 | `--no-backup` | Do not record a backup version for this push. |
 
@@ -288,7 +288,7 @@ dotenv project delete my-app
 | `--description <text>` | Project description. |
 | `--format <fmt>` | Secret format: `env`, `json`, `yaml`, `text`. |
 | `--storage <mode>` | Encryption storage mode: `client` (default) or `server`. |
-| `--client-key <file\|value>` | Client encryption key for a client-managed project (prompted if omitted). |
+| `--client-key <file>` | Path to the client encryption key file for a client-managed project (prompted if omitted). |
 
 `project update` flags: `--name`, `--description`, `--slug`.
 `project delete` flag: `-f, --force`.
@@ -425,7 +425,7 @@ dotenv key re-encrypt-history my-app
 |------------|---------------------|
 | `history <project>` | List the encryption key version history. |
 | `rotate <project>` | Rotate a **server-managed** key. Flags: `--history-policy` (`keep` \| `re_encrypt`), `-f, --force`. |
-| `re-encrypt-history <project>` | Move backup versions under old **client-managed** keys onto the current key (decrypted/re-encrypted locally). Flags: `--old-key` (file or value, repeatable), `--client-key` (current key file or value). |
+| `re-encrypt-history <project>` | Move backup versions under old **client-managed** keys onto the current key (decrypted/re-encrypted locally). Flags: `--old-key` (key file, repeatable), `--client-key` (current key file). |
 
 Client-managed keys cannot be rotated from the CLI — use the web dashboard.
 
