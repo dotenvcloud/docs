@@ -168,7 +168,7 @@ curl -sSL https://dotenv.cloud/install.sh | bash
 brew tap dotenvcloud/tap && brew install dotenv-cli
 
 # Go toolchain
-go install github.com/dotenvcloud/cli@latest
+go install github.com/dotenvcloud/cli/cmd/dotenv@latest
 ```
 
 **Authenticate** (interactive, opens a browser):
@@ -202,6 +202,7 @@ Useful flags: `--format`, `--output`, `--resolve` (expand `${VAR}` references),
   uses: dotenvcloud/action-github@v1
   with:
     api-key: ${{ secrets.DOTENV_API_KEY }}
+    organization: ${{ vars.DOTENV_ORGANIZATION }}
     project: my-app
     target: production
     environment: web
@@ -214,12 +215,14 @@ Useful flags: `--format`, `--output`, `--resolve` (expand `${VAR}` references),
 ```
 
 The action installs the CLI, masks the key in logs, and pulls secrets. Inputs: `api-key`
-(required), `project` (required), `target`, `environment`, `output-file`, `format`,
-`export-variables`, `organization`, `api-url`, `decrypt`, `resolve`, `quiet`, `merge`,
+(required), `organization` (required, the organization ID), `project` (required), `target`,
+`environment`, `output-file`, `format`, `export-variables`, `api-url`, `decrypt`, `resolve`, `quiet`, `merge`,
 `cli-version`.
 
 **(b) User:** in **GitHub → Settings → Secrets and variables → Actions**, add a secret named
-`DOTENV_API_KEY` with their **read-only** key. Never inline the key in the workflow.
+`DOTENV_API_KEY` with their **read-only** key, and a variable named `DOTENV_ORGANIZATION` with
+their organization ID (**Dashboard → Organization → Settings → Organization ID**, or
+`dotenv org list`). Never inline the key in the workflow.
 
 ### Any other CI (GitLab CI, Jenkins, CircleCI) — CLI in a shell step · *Available*
 
