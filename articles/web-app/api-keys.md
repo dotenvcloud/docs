@@ -45,7 +45,8 @@ You can toggle an entire group at once, or pick individual permissions. There's 
 ### Read-only preset
 
 A **read-only** preset is available that grants just the read permissions (read secrets,
-projects, targets, environments, and organization). This is ideal for integrations that only need
+projects, targets, environments, and organization) plus `key:retrieve`, which `dotenv pull` needs
+to decrypt secrets. This is ideal for integrations that only need
 to **pull** secrets and should never modify anything.
 
 ## Scoping a key

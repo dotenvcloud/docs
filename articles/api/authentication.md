@@ -95,7 +95,7 @@ Every endpoint requires a specific scope on the token. Scopes follow the pattern
 A common preset grants read access to the resource hierarchy:
 
 ```json
-["secret:read", "project:read", "target:read", "environment:read", "organization:read"]
+["secret:read", "key:retrieve", "project:read", "target:read", "environment:read", "organization:read"]
 ```
 
 ### Full access

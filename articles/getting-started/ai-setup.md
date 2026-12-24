@@ -146,7 +146,8 @@ These are **the user's steps** — give them as a checklist; do not attempt them
 5. **Add their secrets** to the relevant environment (in the dashboard, or later via
    `dotenv push` from a local `.env`).
 6. **Generate a read-only API key**: **Dashboard → API Keys → Create**, select the **read-only**
-   scope (`secret:read`, `project:read`, `target:read`, `environment:read`, `organization:read`), and
+   scope (`secret:read`, `key:retrieve`, `project:read`, `target:read`, `environment:read`,
+   `organization:read`), and
    scope it to the project/environment if offered. **Copy it once** and store it in their CI/host
    secret store or a password manager — it is shown only once.
 

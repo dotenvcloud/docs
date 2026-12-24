@@ -18,7 +18,8 @@ API tokens carry **scoped permissions** — grant only what the integration actu
 
 - **Start from the read-only preset.** Most consumers (apps, deploy steps, dashboards) only need
   to *read* secrets, not write, decrypt server-side, or rotate keys. The built-in read-only preset
-  grants exactly read access to secrets, projects, targets, environments, and the organization.
+  grants exactly read access to secrets, projects, targets, environments, and the organization,
+  plus `key:retrieve` so the CLI can decrypt what it pulls.
 - **Scope by project and environment.** Permissions can be narrowed to a specific project,
   target, or environment, so a token for a staging service can't touch production.
 - **Separate decrypt from read.** `secret:read` returns ciphertext; `secret:decrypt` is a distinct

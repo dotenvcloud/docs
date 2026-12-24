@@ -63,8 +63,8 @@ allows what its scopes allow.
 Common shapes:
 
 - **Full access** — the wildcard scope `*`.
-- **Read-only** — typically `secret:read`, `project:read`, `target:read`, `environment:read`,
-  `organization:read`.
+- **Read-only** — typically `secret:read`, `key:retrieve`, `project:read`, `target:read`,
+  `environment:read`, `organization:read`.
 
 ### Scoped permissions
 

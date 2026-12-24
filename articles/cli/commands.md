@@ -386,7 +386,7 @@ Manage organization API keys for programmatic access.
 
 ```bash
 dotenv apikeys list
-dotenv apikeys create "CI/CD Key" --abilities="secret:read,project:read"
+dotenv apikeys create "CI/CD Key" --abilities="secret:read,key:retrieve,project:read"
 dotenv apikeys update key-id --name="New Name"
 dotenv apikeys delete key-id
 dotenv apikeys rotate key-id
