@@ -55,7 +55,8 @@ curl -sSL https://dotenv.cloud/install.sh | bash
 
 ```powershell
 # Windows (PowerShell)
-irm https://dotenv.cloud/install.ps1 | iex
+scoop bucket add dotenv https://github.com/dotenvcloud/scoop-bucket
+scoop install dotenv-cli
 ```
 
 Verify it:
