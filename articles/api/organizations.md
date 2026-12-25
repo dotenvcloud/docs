@@ -20,14 +20,13 @@ identified by a 26-character ULID.
 | `GET` | `/api/v1/organizations/{organization}` | `organization:read` | Get an organization by ULID. |
 | `PUT` / `PATCH` | `/api/v1/organizations/{organization}` | `organization:update` | Update an organization. |
 | `DELETE` | `/api/v1/organizations/{organization}` | `organization:delete` | Delete an organization. |
-| `GET` | `/api/v1/organization` | — (token's org) | Get the organization tied to the current token. |
-| `POST` | `/api/v1/organizations/{organization}/members` | `member:create` | Add a member to the organization. |
+| `GET` | `/api/v1/organization` | — (token's org) | Get the organization tied to the current organization token. |
 
 > **Why some endpoints have no scope gate:** the list endpoint is automatically scoped to the
 > authenticated principal (an org token sees only its own organization; a user token sees the
 > user's organizations). Creating an organization has no pre-existing org to gate on, so any
 > authenticated principal may create one and becomes its owner. The single-org `/api/v1/organization`
-> endpoint returns the organization bound to the presented token.
+> endpoint returns the organization bound to the presented organization token.
 
 ## List organizations
 
@@ -77,8 +76,11 @@ Example response:
 
 ## Get the current organization
 
-`GET /api/v1/organization` returns the organization associated with the current API token. It is
-rate-limited but does not count against organization usage limits.
+`GET /api/v1/organization` returns the organization associated with the current organization API
+token, in the same format as `GET /api/v1/organizations/{organization}`. It needs an organization
+token: a user token gets `404 organization_not_found`, so list a user's organizations with
+`GET /api/v1/organizations` instead. Each call is rate-limited and counts as an API call against the
+organization's monthly allowance.
 
 ```bash
 curl https://api.dotenv.cloud/api/v1/organization \
@@ -106,13 +108,7 @@ curl -X DELETE https://api.dotenv.cloud/api/v1/organizations/01ARZ3NDEKTSV4RRFFQ
   -H "Authorization: Bearer <token>"
 ```
 
-## Add a member
+## Members
 
-`POST /api/v1/organizations/{organization}/members` — requires `member:create`.
-
-```bash
-curl -X POST https://api.dotenv.cloud/api/v1/organizations/01ARZ3NDEKTSV4RRFFQ69G5FAV/members \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{ "email": "teammate@example.com", "role": "member" }'
-```
+Members are invited and managed from the dashboard (**Organization → Members**). There is no API
+endpoint for adding members.
