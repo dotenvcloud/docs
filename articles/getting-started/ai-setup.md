@@ -290,7 +290,7 @@ npm run build
 **(b) User:** add `DOTENV_API_KEY` (read-only) as an environment variable in the Vercel/Netlify
 project settings.
 
-### SDKs — Go *Available*; JavaScript/TypeScript and PHP *Coming soon*
+### SDKs — Go, JavaScript/TypeScript and PHP · *Available*
 
 For fetching secrets from inside an application at runtime.
 
@@ -306,8 +306,16 @@ For fetching secrets from inside an application at runtime.
   - A 402 returns `*dotenv.ErrPlanLimitExceeded` (`UpgradeURL`) or `*dotenv.ErrPaymentOverdue`
     (`PayURL`); a 403 returns `*dotenv.ErrForbidden`, whose `RequiredPermission` names the missing
     permission.
-- JS/TS · *Coming soon*: `@dotenv/sdk` (Node.js 22+)
-- PHP · *Coming soon*: `dotenv/sdk` (PHP 8.3+)
+- JS/TS · *Available* (Node.js 22+):
+  ```bash
+  npm install @dotenvcloud/sdk
+  ```
+  Create the client with `new Client({ apiKey, organization })` from `@dotenvcloud/sdk`.
+- PHP · *Available* (PHP 8.3+):
+  ```bash
+  composer require dotenvcloud/sdk
+  ```
+  Create the client with `new DotEnv\SDK\Client(apiKey: ..., organization: ...)`.
 
 All clients target `https://api.dotenv.cloud/api/v1` and authenticate with a read-only API key
 supplied via the environment.
@@ -315,15 +323,21 @@ supplied via the environment.
 The JS/TS and PHP clients share one shape:
 
 - `secrets.get(project, { target, environment })` (PHP: `secrets->get($project, $target,
-  $environment)`) returns each level's stored content; `encryptionKeys.get(project)` returns the
-  project's encryption-key descriptor.
+  $environment)`) returns each level's stored content and secret `id`; `encryptionKeys.get(project)`
+  returns the project's encryption-key descriptor.
+- `projects`, `targets`, `environments`, `organizations`, `apiKeys` and `user` cover the same
+  management calls as the Go SDK; `secrets.retrieve` returns the merged content.
+- Client-managed keys: `encryption.generateKeyProof(key)` (PHP: `(new Encryption())->generateKeyProof($key)`)
+  creates the proof sent when a project is created, and `encryptionKeys.rotateClientKeys(...)` rotates
+  the key.
 - `secretVersions.delete(id, { force: true })` (PHP: `secretVersions->delete($id, force: true)`)
   deletes a protected version.
 - Requests time out after 30 seconds (`timeout` option).
 - A 402 throws `PlanLimitExceededError` (`upgradeUrl`) or `PaymentOverdueError` (`payUrl`), and
-  every 403 throws `ForbiddenError` (`requiredPermission`). PHP: `PlanLimitExceededException`,
-  `PaymentOverdueException` and `ForbiddenException`. All extend the base `ApiError` /
-  `ApiException`.
+  every 403 throws `ForbiddenError` (`requiredPermission`). 401, 404, 409, 422 and 429 throw
+  `UnauthorizedError`, `NotFoundError`, `ConflictError`, `ValidationError` (field errors) and
+  `RateLimitedError` (`retryAfter`). PHP uses the same names ending in `Exception`. All extend the
+  base `ApiError` / `ApiException`.
 
 All three SDKs share one retry policy:
 
@@ -333,10 +347,6 @@ All three SDKs share one retry policy:
   never for POST or PATCH.
 - Up to 3 retries, with backoff of 1, 2 and 4 seconds plus jitter. In JS/TS and PHP, the
   `maxRetries` option sets the limit; `0` turns retries off.
-
-> **Do not** tell the user to `npm install` / `composer require` the JS/TS or PHP packages yet —
-> verify the package is published first. Until then, use the **CLI** to materialize a `.env` at
-> deploy/boot.
 
 ## 6. Encryption: what the user must keep safe
 
