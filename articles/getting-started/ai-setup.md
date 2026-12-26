@@ -112,7 +112,7 @@ Inspect the repo and recommend the best path:
 | `.gitlab-ci.yml`, `Jenkinsfile`, CircleCI config | **CLI in a shell step** (see §5) |
 | `Dockerfile` | **CLI at build/run time** with BuildKit secrets (see §5) |
 | `vercel.json` / `netlify.toml` | **CLI in the build command** |
-| App needs secrets at runtime | **SDK** (Go available; JS/TS and PHP coming soon — see §5) |
+| App needs secrets at runtime | **SDK** (Go, JS/TS and PHP — see §5) |
 
 Decision guide: **local dev → CLI**; **CI/CD → platform-native integration or CLI-in-shell**;
 **app runtime → SDK**.

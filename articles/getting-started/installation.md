@@ -64,12 +64,6 @@ scoop bucket add dotenv https://github.com/dotenvcloud/scoop-bucket
 scoop install dotenv-cli
 ```
 
-**Or the PowerShell install script:**
-
-```powershell
-irm https://dotenv.cloud/install.ps1 | iex
-```
-
 ### From source (any platform with Go)
 
 If you have a Go toolchain installed, you can build and install from source:
