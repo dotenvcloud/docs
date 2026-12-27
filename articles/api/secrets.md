@@ -141,7 +141,7 @@ Body fields:
 | `target` | no | Target slug (selects the level). |
 | `environment` | no | Environment slug (selects the level). |
 | `content` | yes | The already-encrypted `.env` blob for the resolved level. |
-| `key_proof` | for client-managed | PBKDF2 key proof; the server rejects a mismatch (`key_proof_mismatch`, 422). |
+| `key_proof_v2` | for client-managed | Key proof (`v2:` format, see [Encryption keys](encryption-keys)). The server rejects a mismatch (`key_proof_mismatch`, 422). |
 | `no_backup` | no | Skip recording a backup version for this write. |
 
 Response:
@@ -153,9 +153,9 @@ Response:
 }
 ```
 
-> Client-managed projects must send `key_proof`. If the project has no key verification configured
-> yet, the server returns `422 {"error": "key_proof_required"}`. A wrong key returns
-> `422 {"error": "key_proof_mismatch"}` and nothing is stored.
+> Client-managed projects must send `key_proof_v2`. A wrong key returns
+> `422 {"error": "key_proof_mismatch"}` and nothing is stored. See
+> [Encryption keys](encryption-keys) for the other proof errors.
 
 ## Deleting secrets (POST delete)
 
