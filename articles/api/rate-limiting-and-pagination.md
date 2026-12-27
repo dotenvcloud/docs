@@ -18,7 +18,7 @@ Different endpoint groups have different limits:
 | OAuth revoke (`/api/oauth/revoke`) | 10 / minute | per IP |
 | Encryption key rotation (`.../encryption-key/rotate`) | 10 / hour | per organization |
 | All other API endpoints | 100 / minute | per organization |
-| Billing write actions (`payment-methods`, `subscription`, `charges`, ...) | additional per-action limits | per organization |
+| Billing changes (`subscription`, `payment-methods`, `invoices/.../payment`, `credits`, ...) | additional per-action limits, per hour | per organization |
 
 ### Rate limit headers
 

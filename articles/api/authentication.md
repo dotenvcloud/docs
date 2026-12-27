@@ -89,6 +89,7 @@ Every endpoint requires a specific scope on the token. Scopes follow the pattern
 | `member:delete` | Remove members |
 | `billing:read` | View billing information |
 | `billing:write` | Manage subscriptions and payments |
+| `billing:overage` | Change API overage settings |
 
 ### Read-only preset
 
