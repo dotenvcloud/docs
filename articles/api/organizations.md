@@ -66,13 +66,24 @@ Example response:
 ```json
 {
   "data": {
+    "type": "organizations",
     "id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
-    "name": "Acme Corporation",
-    "slug": "acme-corp",
-    "status": "active"
+    "attributes": {
+      "name": "Acme Corporation",
+      "plan_name": "free",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00+00:00",
+      "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    "relationships": {
+      "owner": { "data": { "type": "users", "id": "42" } },
+      "teams": { "data": [{ "type": "teams", "id": "engineering" }] }
+    }
   }
 }
 ```
+
+Teams are identified by their team code.
 
 ## Get the current organization
 

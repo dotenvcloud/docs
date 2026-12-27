@@ -188,3 +188,24 @@ curl https://api.dotenv.cloud/api/v1/user \
   -H "Authorization: Bearer <token>" \
   -H "Accept: application/json"
 ```
+
+Each organization is listed under `included`, with your role in it:
+
+```json
+{
+  "data": {
+    "type": "users",
+    "id": "42",
+    "attributes": { "name": "John Doe", "email": "john@example.com", "is_verified": true }
+  },
+  "included": [
+    {
+      "type": "organizations",
+      "id": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+      "attributes": { "ulid": "01ARZ3NDEKTSV4RRFFQ69G5FAV", "name": "Acme Corp", "role": "admin" }
+    }
+  ]
+}
+```
+
+`role` is one of `owner`, `admin`, `member`, `developer`, `auditor`, `billing` or `api-user`.
