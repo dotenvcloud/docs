@@ -34,7 +34,7 @@ holds one or more accounts and can switch the active organization:
 dotenv org list
 
 # Switch the organization commands act on
-dotenv org use acme-corp
+dotenv org use "Acme Corp"
 
 # Check who you're acting as
 dotenv status

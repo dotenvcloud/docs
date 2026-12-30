@@ -347,7 +347,7 @@ Manage organizations for the current account. Aliased as `orgs`, `organization`,
 
 ```bash
 dotenv org list
-dotenv org use acme-corp
+dotenv org use "Acme Corp"
 dotenv org refresh
 dotenv org show
 ```
