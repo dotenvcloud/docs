@@ -49,7 +49,8 @@ To store an organization API key interactively:
 dotenv login --api-key
 ```
 
-You will be prompted for the key (input is hidden), an organization slug, and an account name.
+You will be prompted for the key (input is hidden). The CLI looks up the key's organization, then
+asks for an account name.
 The key is stored encrypted in your local config.
 
 You can also create an account interactively with `dotenv init` (which guides you through API
@@ -122,8 +123,8 @@ one. Manage them with `dotenv org`:
 # List organizations for the current account
 dotenv org list
 
-# Switch organization (by slug or ULID; interactive if omitted)
-dotenv org use acme-corp
+# Switch organization (by name or ULID; interactive if omitted)
+dotenv org use "Acme Corp"
 
 # Refresh the cached organization list from the server
 dotenv org refresh
@@ -149,7 +150,7 @@ client to a specific organization, also set `DOTENV_ORGANIZATION`:
 
 ```bash
 export DOTENV_API_KEY="your-org-api-key"
-export DOTENV_ORGANIZATION="acme-corp"
+export DOTENV_ORGANIZATION="01ARZ3NDEKTSV4RRFFQ69G5FAV"  # the organization ID (ULID)
 dotenv list projects
 ```
 

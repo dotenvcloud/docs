@@ -79,7 +79,7 @@ curl -X POST https://api.dotenv.cloud/api/v1/01ARZ3NDEKTSV4RRFFQ69G5FAV/secrets/
   -H "Content-Type: application/json" \
   -d '{
     "content": "k7sBvP2xQ1m9Yb3eGf8nRwTzA4hLcD6oXyU0iJpKqNrShV=",
-    "key_proof": "cGJrZGYyJHNoYTI1NiQ2MDAwMDAk..."
+    "key_proof_v2": "v2:HSOnJNOL1i4/jwxXyYpWJ4fvGWcd3hVc+7+n8QHqQAg="
   }'
 ```
 

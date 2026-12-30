@@ -63,8 +63,8 @@ newly selected organization. The CLI mirrors this:
 # List organizations for the current account
 dotenv org list
 
-# Switch the active organization (by slug or ULID)
-dotenv org use acme-corp
+# Switch the active organization (by name or ULID)
+dotenv org use "Acme Corp"
 
 # Show the current organization
 dotenv org show

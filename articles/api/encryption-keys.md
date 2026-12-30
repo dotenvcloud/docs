@@ -27,16 +27,21 @@ For client-managed projects the server verifies a pushed key with a one-way proo
 key itself. The proof is computed identically across all consumers (PHP/Go/JS):
 
 ```
-proof = base64( PBKDF2-HMAC-SHA256(
-  password    = padKey(key),   // the padded 32-byte AES key, not the raw string
-  salt        = 16 random bytes,
-  iterations  = 600000,
-  dkLen       = 32 ) )
+dataKey = PBKDF2-HMAC-SHA256(key, salt = 16 random bytes, iterations = 600000, dkLen = 32)
+proof   = "v2:" + base64( HMAC-SHA256(dataKey, "dotenv:key-proof:v2") )
 ```
 
-The client establishes `{key_check, key_check_salt, key_check_iterations}` at project creation /
-key setup, and sends `key_proof` on every secrets write. The server compares it with `hash_equals`
-and rejects a mismatch (`key_proof_mismatch`, 422).
+`dataKey` is the AES-256 key that encrypts the content. The client sets
+`{key_check, key_check_salt, key_check_iterations}` when it creates the project or sets up the key,
+and sends the recomputed proof as `key_proof_v2` on every secrets write, history re-encrypt and
+client restore. The server compares proofs with `hash_equals`. It accepts only `v2:` proofs:
+
+- A proof that doesn't match returns `422 key_proof_mismatch`.
+- A request without a `v2:` proof returns `422 key_proof_client_outdated`. Update the CLI or SDK.
+- A key with no proof stored returns `422 key_proof_required` until the key is rotated. While the
+  project holds no secrets, the `key_proof_v2` of the first push is stored instead.
+
+Stored proofs are never returned by the API.
 
 ## Endpoints
 
@@ -105,7 +110,7 @@ curl -X POST https://api.dotenv.cloud/api/v1/01ARZ3NDEKTSV4RRFFQ69G5FAV/my-app/s
       { "id": "01ARZ3NDEKTSV4RRFFQ69G5FAX", "content": "bGa8J2ZW5jcnlwdGVkX2Jhc2U2NF9zdHJpbmcuLi4=" },
       { "id": "01ARZ3NDEKTSV4RRFFQ69G5FAY", "content": "cEo5K3aX6kdyeXB0ZWRfYmFzZTY0X3N0cmluZy4uLg==" }
     ],
-    "key_check": "NmvqZy0aWO8MAZ/l3xHShSRA3IRhdRwM6jCBBHDP+eE=",
+    "key_check": "v2:HSOnJNOL1i4/jwxXyYpWJ4fvGWcd3hVc+7+n8QHqQAg=",
     "key_check_salt": "AAAAAAAAAAAAAAAAAAAAAA==",
     "key_check_iterations": 600000
   }'
@@ -140,9 +145,10 @@ curl -X POST https://api.dotenv.cloud/api/v1/01ARZ3NDEKTSV4RRFFQ69G5FAV/my-app/s
     "versions": [
       { "id": 42, "content": "k7sBvP2xQ1m9Yb3eGf8nRwTzA4hLcD6oXyU0iJpKqNrShV=" }
     ],
-    "key_proof": "cGJrZGYyJHNoYTI1NiQ2MDAwMDAk..."
+    "key_proof_v2": "v2:HSOnJNOL1i4/jwxXyYpWJ4fvGWcd3hVc+7+n8QHqQAg="
   }'
 ```
 
-Returns `{"data": {"updated": N, "remaining": M}}`. A wrong proof returns `422 key_proof_mismatch`;
-a racing rotation returns `422 key_version_conflict`. Repeat until `remaining` is `0`.
+Returns `{"data": {"updated": N, "remaining": M}}`. A wrong proof returns `422 key_proof_mismatch`,
+and a project in the middle of a rotation returns `409 rotation_in_progress`. Repeat until
+`remaining` is `0`.

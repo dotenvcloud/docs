@@ -47,7 +47,7 @@ Most commands act on the current organization. For OAuth accounts, list and sele
 
 ```bash
 dotenv org list
-dotenv org use acme-corp
+dotenv org use "Acme Corp"
 ```
 
 If the list is empty or stale, refresh it:

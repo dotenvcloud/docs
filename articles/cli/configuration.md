@@ -36,7 +36,7 @@ dotenv status
 |----------|---------|
 | `DOTENV_API_KEY` | API key for authentication. When set, the CLI uses it directly and bypasses the local account store (CI/CD). |
 | `DOTENV_API_URL` | Override the API base URL (default `https://api.dotenv.cloud`). |
-| `DOTENV_ORGANIZATION` | Organization to scope requests to when authenticating with an API key. |
+| `DOTENV_ORGANIZATION` | Organization ID (ULID) to scope requests to when authenticating with an API key. |
 | `DOTENV_CONTEXT` | Selects a stored context by name (legacy config field). |
 | `DOTENV_CLIENT_KEY` | Client-managed encryption key **value** (not a file path). Consulted only when a client key is needed. |
 | `DOTENV_DEBUG` | Enable debug output (truthy: `1`, `true`, `yes`, `on`). |
@@ -52,7 +52,7 @@ Boolean variables accept `1`, `true`, `yes`, or `on` (case-insensitive) as true.
 ```bash
 # CI/CD: authenticate with an API key, scoped to an organization
 export DOTENV_API_KEY="your-org-api-key"
-export DOTENV_ORGANIZATION="acme-corp"
+export DOTENV_ORGANIZATION="01ARZ3NDEKTSV4RRFFQ69G5FAV"  # the organization ID (ULID)
 dotenv pull myapp/production/api --output .env
 
 # Point at a self-hosted / staging API
