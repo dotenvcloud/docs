@@ -185,6 +185,10 @@ and no Chocolatey package.
 dotenv login
 ```
 
+The CLI saves its credentials in the OS keychain (macOS Keychain, Windows Credential Manager, Linux
+Secret Service). Without one, or with `DOTENV_NO_KEYCHAIN=true`, they are saved encrypted in the CLI's
+config file.
+
 **Pull secrets into a local `.env`** (DotEnv has **no `run` command** — pull to a file or shell):
 
 ```bash
@@ -306,6 +310,9 @@ For fetching secrets from inside an application at runtime.
   - A 402 returns `*dotenv.ErrPlanLimitExceeded` (`UpgradeURL`) or `*dotenv.ErrPaymentOverdue`
     (`PayURL`); a 403 returns `*dotenv.ErrForbidden`, whose `RequiredPermission` names the missing
     permission.
+  - Client-managed keys: `dotenv.EncryptWithKey(plaintext, key, salt, iterations)` and
+    `dotenv.DecryptWithKey(...)` take the project key's `KeyCheckSalt` and `KeyCheckIterations`;
+    writes send the v2 key proof from `dotenv.DeriveKeyProof`.
 - JS/TS · *Available* (Node.js 22+):
   ```bash
   npm install @dotenvcloud/sdk
@@ -330,6 +337,9 @@ The JS/TS and PHP clients share one shape:
 - Client-managed keys: `encryption.generateKeyProof(key)` (PHP: `(new Encryption())->generateKeyProof($key)`)
   creates the proof sent when a project is created, and `encryptionKeys.rotateClientKeys(...)` rotates
   the key.
+  `encryption.encryptWithKey(data, key, salt, iterations)` and `decryptWithKey(...)` (PHP: the same
+  methods on `Encryption`) encrypt and decrypt with the key's salt and iteration count, and writes pass
+  the v2 proof from `deriveKeyProof(key, salt, iterations)` as `keyProofV2`.
 - `secretVersions.delete(id, { force: true })` (PHP: `secretVersions->delete($id, force: true)`)
   deletes a protected version.
 - Requests time out after 30 seconds (`timeout` option).
