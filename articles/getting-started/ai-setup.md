@@ -310,6 +310,9 @@ For fetching secrets from inside an application at runtime.
   - A 402 returns `*dotenv.ErrPlanLimitExceeded` (`UpgradeURL`) or `*dotenv.ErrPaymentOverdue`
     (`PayURL`); a 403 returns `*dotenv.ErrForbidden`, whose `RequiredPermission` names the missing
     permission.
+  - Compare `ErrorResponse.ErrorCode` with the `dotenv.Code...` constants (one per API error code);
+    a malformed ciphertext, or one that does not open under the key, matches
+    `errors.Is(err, dotenv.ErrDecryptionFailed)`.
   - Client-managed keys: `dotenv.EncryptWithKey(plaintext, key, salt, iterations)` and
     `dotenv.DecryptWithKey(...)` take the project key's `KeyCheckSalt` and `KeyCheckIterations`;
     writes send the v2 key proof from `dotenv.DeriveKeyProof`.
@@ -342,6 +345,10 @@ The JS/TS and PHP clients share one shape:
   the v2 proof from `deriveKeyProof(key, salt, iterations)` as `keyProofV2`.
 - `secretVersions.delete(id, { force: true })` (PHP: `secretVersions->delete($id, force: true)`)
   deletes a protected version.
+- Errors: compare an `ApiError`'s `code` with `ErrorCodes` (PHP: an `ApiException`'s `errorCode`
+  with its constants, e.g. `ApiException::KEY_PROOF_MISMATCH`); a malformed ciphertext, or one that
+  does not open under the key, throws `DecryptionError` (PHP: `InvalidCiphertextException` when
+  malformed, `DecryptionException` when it does not open).
 - Requests time out after 30 seconds (`timeout` option).
 - A 402 throws `PlanLimitExceededError` (`upgradeUrl`) or `PaymentOverdueError` (`payUrl`), and
   every 403 throws `ForbiddenError` (`requiredPermission`). 401, 404, 409, 422 and 429 throw
