@@ -214,7 +214,7 @@ Resources: `organizations`, `projects`, `targets`, `environments`, `accounts`, `
 
 | Flag | Description |
 |------|-------------|
-| `--organization <org>` | Override the current account's organization. |
+| `--organization <id>` | List from this organization ID (ULID) instead of the current account's organization. |
 | `-f, --format <fmt>` | Output format: `table` (default), `json`, `yaml`. |
 | `--json` | Output as JSON (deprecated — use `--format=json`). |
 | `--paths` | Output full paths for copy/paste. |
